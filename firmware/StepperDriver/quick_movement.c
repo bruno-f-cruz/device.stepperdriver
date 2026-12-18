@@ -279,17 +279,17 @@ uint32_t m2_timer_limit;
 
 bool m1_recalc_internal_paramenters (void)
 {
-	m1_speed_start = 1000.0 * app_regs.REG_MOTOR1_QUICK_START_SPEED / app_regs.REG_MOTOR1_QUICK_PULSE_DISTANCE;
-	m1_speed_limit = 1000.0 * app_regs.REG_MOTOR1_QUICK_NOMINAL_SPEED / app_regs.REG_MOTOR1_QUICK_PULSE_DISTANCE;
-	m1_acc = 1024.0 * app_regs.REG_MOTOR1_QUICK_ACCELERATION / app_regs.REG_MOTOR1_QUICK_PULSE_DISTANCE;
-	if (app_regs.REG_MOTOR1_QUICK_DISTANCE > 0)
-		m1_move_pulses = (app_regs.REG_MOTOR1_QUICK_DISTANCE * 1000.0 / app_regs.REG_MOTOR1_QUICK_PULSE_DISTANCE);
+	m1_speed_start = 1000.0 * app_regs.REG_MOTOR1_QUICK_MOVEMENT_INITIAL_SPEED / app_regs.REG_MOTOR1_QUICK_MOVEMENT_PULSE_DISTANCE;
+	m1_speed_limit = 1000.0 * app_regs.REG_MOTOR1_QUICK_MOVEMENT_NOMINAL_SPEED / app_regs.REG_MOTOR1_QUICK_MOVEMENT_PULSE_DISTANCE;
+	m1_acc = 1024.0 * app_regs.REG_MOTOR1_QUICK_MOVEMENT_ACCELERATION / app_regs.REG_MOTOR1_QUICK_MOVEMENT_PULSE_DISTANCE;
+	if (app_regs.REG_MOTOR1_QUICK_MOVEMENT_DISTANCE > 0)
+		m1_move_pulses = (app_regs.REG_MOTOR1_QUICK_MOVEMENT_DISTANCE * 1000.0 / app_regs.REG_MOTOR1_QUICK_MOVEMENT_PULSE_DISTANCE);
 	else
-		m1_move_pulses = (app_regs.REG_MOTOR1_QUICK_DISTANCE * -1000.0 / app_regs.REG_MOTOR1_QUICK_PULSE_DISTANCE);
+		m1_move_pulses = (app_regs.REG_MOTOR1_QUICK_MOVEMENT_DISTANCE * -1000.0 / app_regs.REG_MOTOR1_QUICK_MOVEMENT_PULSE_DISTANCE);
 		
 	
 	
-	float max_pulses_check = app_regs.REG_MOTOR1_QUICK_DISTANCE * 1000.0 / app_regs.REG_MOTOR1_QUICK_PULSE_DISTANCE;
+	float max_pulses_check = app_regs.REG_MOTOR1_QUICK_MOVEMENT_DISTANCE * 1000.0 / app_regs.REG_MOTOR1_QUICK_MOVEMENT_PULSE_DISTANCE;
 		
 	if (max_pulses_check > 65530 /* 2^16 */)
 		/* Check for max uint16 because m1_move_pulses is a uint16 */
@@ -300,17 +300,17 @@ bool m1_recalc_internal_paramenters (void)
 
 bool m2_recalc_internal_paramenters (void)
 {
-	m2_speed_start = 1000.0 * app_regs.REG_MOTOR2_QUICK_START_SPEED / app_regs.REG_MOTOR2_QUICK_PULSE_DISTANCE;
-	m2_speed_limit = 1000.0 * app_regs.REG_MOTOR2_QUICK_NOMINAL_SPEED / app_regs.REG_MOTOR2_QUICK_PULSE_DISTANCE;
-	m2_acc = 1024.0 * app_regs.REG_MOTOR2_QUICK_ACCELERATION / app_regs.REG_MOTOR2_QUICK_PULSE_DISTANCE;
-	if (app_regs.REG_MOTOR2_QUICK_DISTANCE > 0)
-		m2_move_pulses = (app_regs.REG_MOTOR2_QUICK_DISTANCE * 1000.0 / app_regs.REG_MOTOR2_QUICK_PULSE_DISTANCE);
+	m2_speed_start = 1000.0 * app_regs.REG_MOTOR2_QUICK_MOVEMENT_INITIAL_SPEED / app_regs.REG_MOTOR2_QUICK_MOVEMENT_PULSE_DISTANCE;
+	m2_speed_limit = 1000.0 * app_regs.REG_MOTOR2_QUICK_MOVEMENT_NOMINAL_SPEED / app_regs.REG_MOTOR2_QUICK_MOVEMENT_PULSE_DISTANCE;
+	m2_acc = 1024.0 * app_regs.REG_MOTOR2_QUICK_MOVEMENT_ACCELERATION / app_regs.REG_MOTOR2_QUICK_MOVEMENT_PULSE_DISTANCE;
+	if (app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE > 0)
+		m2_move_pulses = (app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE * 1000.0 / app_regs.REG_MOTOR2_QUICK_MOVEMENT_PULSE_DISTANCE);
 	else
-		m2_move_pulses = (app_regs.REG_MOTOR2_QUICK_DISTANCE * -1000.0 / app_regs.REG_MOTOR2_QUICK_PULSE_DISTANCE);
+		m2_move_pulses = (app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE * -1000.0 / app_regs.REG_MOTOR2_QUICK_MOVEMENT_PULSE_DISTANCE);
 	
 	
 	
-	float max_pulses_check = app_regs.REG_MOTOR2_QUICK_DISTANCE * 1000.0 / app_regs.REG_MOTOR2_QUICK_PULSE_DISTANCE;
+	float max_pulses_check = app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE * 1000.0 / app_regs.REG_MOTOR2_QUICK_MOVEMENT_PULSE_DISTANCE;
 	
 	if (max_pulses_check > 65530 /* 2^16 */)
 		/* Check for max uint16 because m1_move_pulses is a uint16 */
@@ -389,7 +389,7 @@ bool m1_launch_quick_movement (void)
 	/* Only executes the movement if the motor is stopped */
 	if_moving_stop_rotation(1);
 	
-	if (app_regs.REG_MOTOR1_QUICK_DISTANCE > 0)
+	if (app_regs.REG_MOTOR1_QUICK_MOVEMENT_DISTANCE > 0)
 	{
 		set_DIR_M1;
 	}
@@ -428,7 +428,7 @@ bool m2_launch_quick_movement (void)
 	/* Only executes the movement if the motor is stopped */
 	if_moving_stop_rotation(2);
 	
-	if (app_regs.REG_MOTOR2_QUICK_DISTANCE > 0)
+	if (app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE > 0)
 	{
 		set_DIR_M2;
 	}
@@ -463,8 +463,8 @@ void m1_initiate_quick_movement (void)
 	
 	if (0)//m1_delay < 6000 && m1_delay > 20)
 	{
-		app_regs.REG_MOTOR2_QUICK_DISTANCE = m1_delay;
-		core_func_send_event(ADD_REG_MOTOR2_QUICK_DISTANCE, true);
+		app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE = m1_delay;
+		core_func_send_event(ADD_REG_MOTOR2_QUICK_MOVEMENT_DISTANCE, true);
 	}
 	
 	motor_is_running[1] = true;
@@ -490,8 +490,8 @@ void m2_initiate_quick_movement (void)
 	
 	if (0)//m2_delay < 6000 && m2_delay > 20)
 	{
-		app_regs.REG_MOTOR2_QUICK_DISTANCE = m2_delay;
-		core_func_send_event(ADD_REG_MOTOR2_QUICK_DISTANCE, true);
+		app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE = m2_delay;
+		core_func_send_event(ADD_REG_MOTOR2_QUICK_MOVEMENT_DISTANCE, true);
 	}
 	
 	motor_is_running[2] = true;

@@ -217,14 +217,14 @@ void send_motors_stopped_event (uint8_t motor_stop_bit_mask)
 {
 	/* Note: This function doesn't turn the motor off, it should be done before calling this function */
 	
-	app_regs.REG_MOTORS_STOPPED = (motor_stop_bit_mask << 4);
+	app_regs.REG_MOTOR_STOPPED = (motor_stop_bit_mask << 4);
 	
-	if (motor_peripherals_timer[0]->CTRLA == 0) app_regs.REG_MOTORS_STOPPED |= B_MOTOR0;
-	if (motor_peripherals_timer[1]->CTRLA == 0) app_regs.REG_MOTORS_STOPPED |= B_MOTOR1;
-	if (motor_peripherals_timer[2]->CTRLA == 0) app_regs.REG_MOTORS_STOPPED |= B_MOTOR2;
-	if (motor_peripherals_timer[3]->CTRLA == 0) app_regs.REG_MOTORS_STOPPED |= B_MOTOR3;
+	if (motor_peripherals_timer[0]->CTRLA == 0) app_regs.REG_MOTOR_STOPPED |= B_MOTOR0;
+	if (motor_peripherals_timer[1]->CTRLA == 0) app_regs.REG_MOTOR_STOPPED |= B_MOTOR1;
+	if (motor_peripherals_timer[2]->CTRLA == 0) app_regs.REG_MOTOR_STOPPED |= B_MOTOR2;
+	if (motor_peripherals_timer[3]->CTRLA == 0) app_regs.REG_MOTOR_STOPPED |= B_MOTOR3;
 	
-	core_func_send_event(ADD_REG_MOTORS_STOPPED, true);
+	core_func_send_event(ADD_REG_MOTOR_STOPPED, true);
 };
 
 
@@ -317,9 +317,9 @@ void manage_step_boundaries (uint8_t motor_index)
 	{
 		*(app_regs.REG_ACCUMULATED_STEPS + motor_index) += 1;
 		
-		if (*((&app_regs.REG_MOTOR0_MAX_STEPS_INTEGRATION) + motor_index) != 0)
+		if (*((&app_regs.REG_MOTOR0_MAX_POSITION) + motor_index) != 0)
 		{
-			if (*(app_regs.REG_ACCUMULATED_STEPS + motor_index) >= *((&app_regs.REG_MOTOR0_MAX_STEPS_INTEGRATION) + motor_index))
+			if (*(app_regs.REG_ACCUMULATED_STEPS + motor_index) >= *((&app_regs.REG_MOTOR0_MAX_POSITION) + motor_index))
 			{
 				stop_rotation(motor_index);
 				
@@ -332,9 +332,9 @@ void manage_step_boundaries (uint8_t motor_index)
 	{
 		*(app_regs.REG_ACCUMULATED_STEPS + motor_index) -= 1;
 		
-		if (*((&app_regs.REG_MOTOR0_MIN_STEPS_INTEGRATION) + motor_index) != 0)
+		if (*((&app_regs.REG_MOTOR0_MIN_POSITION) + motor_index) != 0)
 		{
-			if (*(app_regs.REG_ACCUMULATED_STEPS + motor_index) <= *((&app_regs.REG_MOTOR0_MIN_STEPS_INTEGRATION) + motor_index))
+			if (*(app_regs.REG_ACCUMULATED_STEPS + motor_index) <= *((&app_regs.REG_MOTOR0_MIN_POSITION) + motor_index))
 			{
 				stop_rotation(motor_index);
 				
@@ -607,8 +607,8 @@ ISR(TCD0_OVF_vect/*, ISR_NAKED*/)
 			{
 				//if (m1_delay < 6000 && m1_delay > 20)
 				{
-					app_regs.REG_MOTOR2_QUICK_DISTANCE = m1_delay;
-					core_func_send_event(ADD_REG_MOTOR2_QUICK_DISTANCE, true);
+					app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE = m1_delay;
+					core_func_send_event(ADD_REG_MOTOR2_QUICK_MOVEMENT_DISTANCE, true);
 				}
 			}
 		}		
@@ -718,8 +718,8 @@ ISR(TCD0_OVF_vect/*, ISR_NAKED*/)
 			{
 				//if (m1_delay < 6000 && m1_delay > 20)
 				{
-					app_regs.REG_MOTOR2_QUICK_DISTANCE = m1_delay;
-					core_func_send_event(ADD_REG_MOTOR2_QUICK_DISTANCE, true);
+					app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE = m1_delay;
+					core_func_send_event(ADD_REG_MOTOR2_QUICK_MOVEMENT_DISTANCE, true);
 				}
 			}
 		}
@@ -789,8 +789,8 @@ ISR(TCD0_OVF_vect/*, ISR_NAKED*/)
 			
 			if (0)//m1_delay < 6000 && m1_delay > 20)
 			{
-				app_regs.REG_MOTOR2_QUICK_DISTANCE = m1_delay;
-				core_func_send_event(ADD_REG_MOTOR2_QUICK_DISTANCE, true);
+				app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE = m1_delay;
+				core_func_send_event(ADD_REG_MOTOR2_QUICK_MOVEMENT_DISTANCE, true);
 			}
 		}
 		
@@ -928,8 +928,8 @@ ISR(TCE0_OVF_vect/*, ISR_NAKED*/)
 			{
 				//if (m2_delay < 6000 && m2_delay > 20)
 				{
-					app_regs.REG_MOTOR2_QUICK_DISTANCE = m2_delay;
-					core_func_send_event(ADD_REG_MOTOR2_QUICK_DISTANCE, true);
+					app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE = m2_delay;
+					core_func_send_event(ADD_REG_MOTOR2_QUICK_MOVEMENT_DISTANCE, true);
 				}
 			}
 		}		
@@ -1039,8 +1039,8 @@ ISR(TCE0_OVF_vect/*, ISR_NAKED*/)
 			{
 				//if (m2_delay < 6000 && m2_delay > 20)
 				{
-					app_regs.REG_MOTOR2_QUICK_DISTANCE = m2_delay;
-					core_func_send_event(ADD_REG_MOTOR2_QUICK_DISTANCE, true);
+					app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE = m2_delay;
+					core_func_send_event(ADD_REG_MOTOR2_QUICK_MOVEMENT_DISTANCE, true);
 				}
 			}
 		}
@@ -1110,8 +1110,8 @@ ISR(TCE0_OVF_vect/*, ISR_NAKED*/)
 			
 			if (0)//m2_delay < 6000 && m2_delay > 20)
 			{
-				app_regs.REG_MOTOR2_QUICK_DISTANCE = m2_delay;
-				core_func_send_event(ADD_REG_MOTOR2_QUICK_DISTANCE, true);
+				app_regs.REG_MOTOR2_QUICK_MOVEMENT_DISTANCE = m2_delay;
+				core_func_send_event(ADD_REG_MOTOR2_QUICK_MOVEMENT_DISTANCE, true);
 			}
 		}
 		

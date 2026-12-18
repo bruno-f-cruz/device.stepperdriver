@@ -26,23 +26,16 @@ extern bool (*app_func_wr_pointer[])(void*);
 /************************************************************************/
 /* Initialize app                                                       */
 /************************************************************************/
-static const uint8_t default_device_name[] = "StepperDriver";
+static const uint8_t default_device_name[] = DEVICE_NAME;
 
 void hwbp_app_initialize(void)
 {
-    /* Define versions */
-    uint8_t hwH = 1;
-    uint8_t hwL = 1;
-    uint8_t fwH = 0;
-    uint8_t fwL = 9;
-    uint8_t ass = 0;
-    
-   	/* Start core */
+    /* Start core */
     core_func_start_core(
-        1130,
-        hwH, hwL,
-        fwH, fwL,
-        ass,
+        WHO_AM_I,
+        MAJOR_HW_VERSION, MINOR_HW_VERSION,
+        MAJOR_FW_VERSION, MINOR_FW_VERSION,
+        0,      // Assembly version
         (uint8_t*)(&app_regs),
         APP_NBYTES_OF_REG_BANK,
         APP_REGS_ADD_MAX - APP_REGS_ADD_MIN + 1,
@@ -258,10 +251,10 @@ void core_callback_t_before_exec(void)
 	
 	if (encoders_enabled_mask)
 	{
-		if ((app_regs.REG_ENCODERS_UPDATE_RATE == GM_RATE_500HZ && ((acquisition_counter & 3) == 0)) ||
-			(app_regs.REG_ENCODERS_UPDATE_RATE == GM_RATE_250HZ && ((acquisition_counter & 7) == 0)) ||
-			(app_regs.REG_ENCODERS_UPDATE_RATE == GM_RATE_200HZ && ((acquisition_counter % 10) == 0)) ||
-			(app_regs.REG_ENCODERS_UPDATE_RATE == GM_RATE_100HZ && ((acquisition_counter % 20) == 0)))
+		if ((app_regs.REG_ENCODER_SAMPLING_RATE == GM_ENCODER_SAMPLING_RATE_CONFIG_RATE500_HZ && ((acquisition_counter & 3) == 0)) ||
+			(app_regs.REG_ENCODER_SAMPLING_RATE == GM_ENCODER_SAMPLING_RATE_CONFIG_RATE250_HZ && ((acquisition_counter & 7) == 0)) ||
+			(app_regs.REG_ENCODER_SAMPLING_RATE == GM_ENCODER_SAMPLING_RATE_CONFIG_RATE200_HZ && ((acquisition_counter % 10) == 0)) ||
+			(app_regs.REG_ENCODER_SAMPLING_RATE == GM_ENCODER_SAMPLING_RATE_CONFIG_RATE100_HZ && ((acquisition_counter % 20) == 0)))
 		{
 			if (encoders_enabled_mask & B_ENCODER2)
 			{
@@ -299,7 +292,7 @@ void core_callback_t_before_exec(void)
 	
 	if (enable_counter)
 	{
-		if ((read_EMERGENCY == false && app_regs.REG_EMERGENCY_DETECTION_MODE == GM_CLOSED) || (read_EMERGENCY == true && app_regs.REG_EMERGENCY_DETECTION_MODE == GM_OPEN))
+		if ((read_EMERGENCY == false && app_regs.REG_INTERLOCK_ENABLED == GM_INTERLOCK_ENABLED_CONFIG_CLOSED) || (read_EMERGENCY == true && app_regs.REG_INTERLOCK_ENABLED == GM_INTERLOCK_ENABLED_CONFIG_OPEN))
 		{		
 			if ((acquisition_counter % 20) == 0) // 100 Hz meaning 10 ms period
 			{
@@ -357,11 +350,11 @@ void core_callback_t_before_exec(void)
 }
 void core_callback_t_after_exec(void)
 {
-	if (app_regs.REG_ACCUMULATED_STEPS_UPDATE_RATE != GM_AS_DISABLED)
+	if (app_regs.REG_ACCUMULATED_STEPS_SAMPLING_RATE != GM_ACCUMULATED_STEPS_SAMPLING_RATE_CONFIG_DISABLED)
 	{	
-		if ((app_regs.REG_ACCUMULATED_STEPS_UPDATE_RATE == GM_AS_RATE_10HZ  && ((acquisition_counter % 200) == 0)) ||
-			(app_regs.REG_ACCUMULATED_STEPS_UPDATE_RATE == GM_AS_RATE_50HZ  && ((acquisition_counter % 40)  == 0)) ||
-			(app_regs.REG_ACCUMULATED_STEPS_UPDATE_RATE == GM_AS_RATE_100HZ && ((acquisition_counter % 20)  == 0)))
+		if ((app_regs.REG_ACCUMULATED_STEPS_SAMPLING_RATE == GM_ACCUMULATED_STEPS_SAMPLING_RATE_CONFIG_RATE10_HZ  && ((acquisition_counter % 200) == 0)) ||
+			(app_regs.REG_ACCUMULATED_STEPS_SAMPLING_RATE == GM_ACCUMULATED_STEPS_SAMPLING_RATE_CONFIG_RATE50_HZ  && ((acquisition_counter % 40)  == 0)) ||
+			(app_regs.REG_ACCUMULATED_STEPS_SAMPLING_RATE == GM_ACCUMULATED_STEPS_SAMPLING_RATE_CONFIG_RATE100_HZ && ((acquisition_counter % 20)  == 0)))
 		{
 			core_func_send_event(ADD_REG_ACCUMULATED_STEPS, true);
 		}

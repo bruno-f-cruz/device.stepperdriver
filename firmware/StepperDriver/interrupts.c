@@ -44,25 +44,25 @@ ISR(PORTK_INT0_vect, ISR_NAKED)
 	{
 		inputs_current_read &= ~B_INPUT0;
 		
-		if (app_regs.REG_INPUT0_OPERATION_MODE & 0x20)	// Means it's configured to stop when falling
+		if (app_regs.REG_INPUT0_OP_MODE & 0x20)	// Means it's configured to stop when falling
 		{
-			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT0_OPERATION_MODE & 0x0F)) ? (app_regs.REG_INPUT0_OPERATION_MODE & 0x0F) : 0;
+			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT0_OP_MODE & 0x0F)) ? (app_regs.REG_INPUT0_OP_MODE & 0x0F) : 0;
 		}
 	}
 	else
 	{
 		inputs_current_read |= B_INPUT0;
 		
-		if (app_regs.REG_INPUT0_OPERATION_MODE & 0x10)	// Means it's configured to stop when rising
+		if (app_regs.REG_INPUT0_OP_MODE & 0x10)	// Means it's configured to stop when rising
 		{
-			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT0_OPERATION_MODE & 0x0F)) ? (app_regs.REG_INPUT0_OPERATION_MODE & 0x0F) : 0;
+			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT0_OP_MODE & 0x0F)) ? (app_regs.REG_INPUT0_OP_MODE & 0x0F) : 0;
 		}
 	}
 	
 	if (inputs_current_read != inputs_previous_read)
 	{
-		app_regs.REG_DIGITAL_INPUTS_STATE = ((inputs_previous_read ^ inputs_current_read) << 4) | (inputs_current_read & 0x0F);
-		core_func_send_event(ADD_REG_DIGITAL_INPUTS_STATE, true);
+		app_regs.REG_DIGITAL_INPUT_STATE = ((inputs_previous_read ^ inputs_current_read) << 4) | (inputs_current_read & 0x0F);
+		core_func_send_event(ADD_REG_DIGITAL_INPUT_STATE, true);
 		
 		inputs_previous_read = inputs_current_read;
 	}
@@ -88,25 +88,25 @@ ISR(PORTQ_INT0_vect, ISR_NAKED)
 	{
 		inputs_current_read &= ~B_INPUT1;
 		
-		if (app_regs.REG_INPUT1_OPERATION_MODE & 0x20)	// Means it's configured to stop when falling
+		if (app_regs.REG_INPUT1_OP_MODE & 0x20)	// Means it's configured to stop when falling
 		{
-			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT1_OPERATION_MODE & 0x0F)) ? (app_regs.REG_INPUT1_OPERATION_MODE & 0x0F) : 0;
+			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT1_OP_MODE & 0x0F)) ? (app_regs.REG_INPUT1_OP_MODE & 0x0F) : 0;
 		}
 	}
 	else
 	{
 		inputs_current_read |= B_INPUT1;
 		
-		if (app_regs.REG_INPUT1_OPERATION_MODE & 0x10)	// Means it's configured to stop when rising
+		if (app_regs.REG_INPUT1_OP_MODE & 0x10)	// Means it's configured to stop when rising
 		{
-			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT1_OPERATION_MODE & 0x0F)) ? (app_regs.REG_INPUT1_OPERATION_MODE & 0x0F) : 0;
+			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT1_OP_MODE & 0x0F)) ? (app_regs.REG_INPUT1_OP_MODE & 0x0F) : 0;
 		}
 	}
 	
 	if (inputs_current_read != inputs_previous_read)
 	{
-		app_regs.REG_DIGITAL_INPUTS_STATE = ((inputs_previous_read ^ inputs_current_read) << 4) | (inputs_current_read & 0x0F);
-		core_func_send_event(ADD_REG_DIGITAL_INPUTS_STATE, true);
+		app_regs.REG_DIGITAL_INPUT_STATE = ((inputs_previous_read ^ inputs_current_read) << 4) | (inputs_current_read & 0x0F);
+		core_func_send_event(ADD_REG_DIGITAL_INPUT_STATE, true);
 		
 		inputs_previous_read = inputs_current_read;
 	}
@@ -132,25 +132,25 @@ ISR(PORTC_INT0_vect, ISR_NAKED)
 	{
 		inputs_current_read &= ~B_INPUT2;
 		
-		if (app_regs.REG_INPUT2_OPERATION_MODE & 0x20)	// Means it's configured to stop when falling
+		if (app_regs.REG_INPUT2_OP_MODE & 0x20)	// Means it's configured to stop when falling
 		{
-			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT2_OPERATION_MODE & 0x0F)) ? (app_regs.REG_INPUT2_OPERATION_MODE & 0x0F) : 0;
+			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT2_OP_MODE & 0x0F)) ? (app_regs.REG_INPUT2_OP_MODE & 0x0F) : 0;
 		}
 	}
 	else
 	{
 		inputs_current_read |= B_INPUT2;
 		
-		if (app_regs.REG_INPUT2_OPERATION_MODE & 0x10)	// Means it's configured to stop when rising
+		if (app_regs.REG_INPUT2_OP_MODE & 0x10)	// Means it's configured to stop when rising
 		{
-			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT2_OPERATION_MODE & 0x0F)) ? (app_regs.REG_INPUT2_OPERATION_MODE & 0x0F) : 0;
+			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT2_OP_MODE & 0x0F)) ? (app_regs.REG_INPUT2_OP_MODE & 0x0F) : 0;
 		}
 	}
 	
 	if (inputs_current_read != inputs_previous_read)
 	{
-		app_regs.REG_DIGITAL_INPUTS_STATE = ((inputs_previous_read ^ inputs_current_read) << 4) | (inputs_current_read & 0x0F);
-		core_func_send_event(ADD_REG_DIGITAL_INPUTS_STATE, true);
+		app_regs.REG_DIGITAL_INPUT_STATE = ((inputs_previous_read ^ inputs_current_read) << 4) | (inputs_current_read & 0x0F);
+		core_func_send_event(ADD_REG_DIGITAL_INPUT_STATE, true);
 		
 		inputs_previous_read = inputs_current_read;
 	}
@@ -176,25 +176,25 @@ ISR(PORTH_INT0_vect, ISR_NAKED)
 	{
 		inputs_current_read &= ~B_INPUT3;
 		
-		if (app_regs.REG_INPUT3_OPERATION_MODE & 0x20)	// Means it's configured to stop when falling
+		if (app_regs.REG_INPUT3_OP_MODE & 0x20)	// Means it's configured to stop when falling
 		{
-			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT3_OPERATION_MODE & 0x0F)) ? (app_regs.REG_INPUT3_OPERATION_MODE & 0x0F) : 0;
+			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT3_OP_MODE & 0x0F)) ? (app_regs.REG_INPUT3_OP_MODE & 0x0F) : 0;
 		}
 	}
 	else
 	{
 		inputs_current_read |= B_INPUT3;
 		
-		if (app_regs.REG_INPUT3_OPERATION_MODE & 0x10)	// Means it's configured to stop when rising
+		if (app_regs.REG_INPUT3_OP_MODE & 0x10)	// Means it's configured to stop when rising
 		{
-			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT3_OPERATION_MODE & 0x0F)) ? (app_regs.REG_INPUT3_OPERATION_MODE & 0x0F) : 0;
+			motor_stopped_mask = (if_moving_stop_rotation(app_regs.REG_INPUT3_OP_MODE & 0x0F)) ? (app_regs.REG_INPUT3_OP_MODE & 0x0F) : 0;
 		}
 	}
 	
 	if (inputs_current_read != inputs_previous_read)
 	{
-		app_regs.REG_DIGITAL_INPUTS_STATE = ((inputs_previous_read ^ inputs_current_read) << 4) | (inputs_current_read & 0x0F);
-		core_func_send_event(ADD_REG_DIGITAL_INPUTS_STATE, true);
+		app_regs.REG_DIGITAL_INPUT_STATE = ((inputs_previous_read ^ inputs_current_read) << 4) | (inputs_current_read & 0x0F);
+		core_func_send_event(ADD_REG_DIGITAL_INPUT_STATE, true);
 		
 		inputs_previous_read = inputs_current_read;
 	}
@@ -215,7 +215,7 @@ ISR(PORTC_INT1_vect, ISR_NAKED)
 	io_pin2in(&PORTC, 2, PULL_IO_UP, SENSE_IO_NO_INT_USED);
 	io_set_int(&PORTC, INT_LEVEL_OFF, 1, (1<<2), false);
 	
-	uint8_t prev_reg = app_regs.REG_MOTORS_ERROR_DETECTTION;	
+	uint8_t prev_reg = app_regs.REG_MOTOR_RAISED_ERROR;	
 	
 	clr_DRIVE_ENABLE_M0;
 	if (if_moving_stop_rotation(0))
@@ -224,11 +224,11 @@ ISR(PORTC_INT1_vect, ISR_NAKED)
 	}
 	clr_LED_M0;
 		
-	app_regs.REG_MOTORS_ERROR_DETECTTION |= B_MOTOR0;
+	app_regs.REG_MOTOR_RAISED_ERROR |= B_MOTOR0;
 		
-	if (prev_reg != app_regs.REG_MOTORS_ERROR_DETECTTION)
+	if (prev_reg != app_regs.REG_MOTOR_RAISED_ERROR)
 	{
-		core_func_send_event(ADD_REG_MOTORS_ERROR_DETECTTION, true);
+		core_func_send_event(ADD_REG_MOTOR_RAISED_ERROR, true);
 	}
 	
 	reti();
@@ -242,7 +242,7 @@ ISR(PORTD_INT1_vect, ISR_NAKED)
 	io_pin2in(&PORTD, 2, PULL_IO_UP, SENSE_IO_NO_INT_USED);
 	io_set_int(&PORTD, INT_LEVEL_OFF, 1, (1<<2), false);
 	
-	uint8_t prev_reg = app_regs.REG_MOTORS_ERROR_DETECTTION;
+	uint8_t prev_reg = app_regs.REG_MOTOR_RAISED_ERROR;
 	
 	clr_DRIVE_ENABLE_M1;
 	if (if_moving_stop_rotation(1))
@@ -251,11 +251,11 @@ ISR(PORTD_INT1_vect, ISR_NAKED)
 	}
 	clr_LED_M1;
 		
-	app_regs.REG_MOTORS_ERROR_DETECTTION |= B_MOTOR1;
+	app_regs.REG_MOTOR_RAISED_ERROR |= B_MOTOR1;
 		
-	if (prev_reg != app_regs.REG_MOTORS_ERROR_DETECTTION)
+	if (prev_reg != app_regs.REG_MOTOR_RAISED_ERROR)
 	{
-		core_func_send_event(ADD_REG_MOTORS_ERROR_DETECTTION, true);
+		core_func_send_event(ADD_REG_MOTOR_RAISED_ERROR, true);
 	}
 	
 	reti();
@@ -269,7 +269,7 @@ ISR(PORTE_INT1_vect, ISR_NAKED)
 	io_pin2in(&PORTE, 2, PULL_IO_UP, SENSE_IO_NO_INT_USED);
 	io_set_int(&PORTE, INT_LEVEL_OFF, 1, (1<<2), false);
 	
-	uint8_t prev_reg = app_regs.REG_MOTORS_ERROR_DETECTTION;
+	uint8_t prev_reg = app_regs.REG_MOTOR_RAISED_ERROR;
 	
 	clr_DRIVE_ENABLE_M2;
 	if (if_moving_stop_rotation(2))
@@ -278,11 +278,11 @@ ISR(PORTE_INT1_vect, ISR_NAKED)
 	}
 	clr_LED_M2;
 	
-	app_regs.REG_MOTORS_ERROR_DETECTTION |= B_MOTOR2;
+	app_regs.REG_MOTOR_RAISED_ERROR |= B_MOTOR2;
 	
-	if (prev_reg != app_regs.REG_MOTORS_ERROR_DETECTTION)
+	if (prev_reg != app_regs.REG_MOTOR_RAISED_ERROR)
 	{
-		core_func_send_event(ADD_REG_MOTORS_ERROR_DETECTTION, true);
+		core_func_send_event(ADD_REG_MOTOR_RAISED_ERROR, true);
 	}
 	
 	reti();
@@ -296,7 +296,7 @@ ISR(PORTJ_INT1_vect, ISR_NAKED)
 	io_pin2in(&PORTJ, 5, PULL_IO_UP, SENSE_IO_NO_INT_USED);
 	io_set_int(&PORTJ, INT_LEVEL_OFF, 1, (1<<5), false);
 	
-	uint8_t prev_reg = app_regs.REG_MOTORS_ERROR_DETECTTION;
+	uint8_t prev_reg = app_regs.REG_MOTOR_RAISED_ERROR;
 		
 	clr_DRIVE_ENABLE_M3;
 	if (if_moving_stop_rotation(3))
@@ -305,11 +305,11 @@ ISR(PORTJ_INT1_vect, ISR_NAKED)
 	}
 	clr_LED_M3;
 		
-	app_regs.REG_MOTORS_ERROR_DETECTTION |= B_MOTOR3;		
+	app_regs.REG_MOTOR_RAISED_ERROR |= B_MOTOR3;		
 		
-	if (prev_reg != app_regs.REG_MOTORS_ERROR_DETECTTION)
+	if (prev_reg != app_regs.REG_MOTOR_RAISED_ERROR)
 	{
-		core_func_send_event(ADD_REG_MOTORS_ERROR_DETECTTION, true);
+		core_func_send_event(ADD_REG_MOTOR_RAISED_ERROR, true);
 	}
 	
 	reti();
@@ -329,8 +329,8 @@ void enable_motors (void)
 	if (motors_enabled_mask & B_MOTOR2) set_DRIVE_ENABLE_M2;
 	if (motors_enabled_mask & B_MOTOR3) set_DRIVE_ENABLE_M3;
 	
-	app_regs.REG_EMERGENCY_DETECTION = GM_ENABLED;
-	core_func_send_event(ADD_REG_EMERGENCY_DETECTION, true);
+	app_regs.REG_DEVICE_STATE = GM_DEVICE_STATE_MODE_ENABLED;
+	core_func_send_event(ADD_REG_DEVICE_STATE, true);
 }
 
 ISR(PORTQ_INT1_vect, ISR_NAKED)
@@ -339,7 +339,7 @@ ISR(PORTQ_INT1_vect, ISR_NAKED)
 	{
 		/* Connector is open */
 		
-		if (app_regs.REG_EMERGENCY_DETECTION_MODE == GM_OPEN)
+		if (app_regs.REG_INTERLOCK_ENABLED == GM_INTERLOCK_ENABLED_CONFIG_OPEN)
 		{
 			/* Enable the previous enabled motors */
 		}
@@ -361,8 +361,8 @@ ISR(PORTQ_INT1_vect, ISR_NAKED)
 				clr_DRIVE_ENABLE_M2; clr_LED_M2;
 				clr_DRIVE_ENABLE_M3; clr_LED_M3;
 				
-				app_regs.REG_EMERGENCY_DETECTION = GM_DISABLED;
-				core_func_send_event(ADD_REG_EMERGENCY_DETECTION, true);
+				app_regs.REG_DEVICE_STATE = GM_DEVICE_STATE_MODE_DISABLED;
+				core_func_send_event(ADD_REG_DEVICE_STATE, true);
 				
 				if (motor_stopped_mask)
 				{
@@ -375,7 +375,7 @@ ISR(PORTQ_INT1_vect, ISR_NAKED)
 	{		
 		/* Connector is close */
 		
-		if (app_regs.REG_EMERGENCY_DETECTION_MODE == GM_CLOSED)
+		if (app_regs.REG_INTERLOCK_ENABLED == GM_INTERLOCK_ENABLED_CONFIG_CLOSED)
 		{
 			/* Enable the previous enabled motors */
 		}
@@ -397,8 +397,8 @@ ISR(PORTQ_INT1_vect, ISR_NAKED)
 				clr_DRIVE_ENABLE_M2; clr_LED_M2;
 				clr_DRIVE_ENABLE_M3; clr_LED_M3;
 				
-				app_regs.REG_EMERGENCY_DETECTION = GM_DISABLED;
-				core_func_send_event(ADD_REG_EMERGENCY_DETECTION, true);
+				app_regs.REG_DEVICE_STATE = GM_DEVICE_STATE_MODE_DISABLED;
+				core_func_send_event(ADD_REG_DEVICE_STATE, true);
 				
 				if (motor_stopped_mask)
 				{
